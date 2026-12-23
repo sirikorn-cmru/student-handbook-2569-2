@@ -1,0 +1,269 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ใบงาน UX/UI สัปดาห์ที่ 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column (~760px) like a lab sheet; steps are checkable blocks; reference tables scroll inside their own box */
+:root{
+  --bg:#F7F5EF; --surface:#FFFFFF; --fg:#14213D; --muted:#566074; --line:#E3E1D8;
+  --accent:#0F766E; --accent-soft:#DDEFEC; --warn:#B45309; --warn-soft:#FBEBD6;
+  --stop:#B42318; --stop-soft:#FBE4E1; --ok:#1F7A3D;
+  --f-body:'Sarabun',Tahoma,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101826; --surface:#182233; --fg:#E8ECF4; --muted:#A3AEC2; --line:#2A3650;
+  --accent:#4FD1C2; --accent-soft:#16343A; --warn:#F2A954; --warn-soft:#3A2B17;
+  --stop:#F5857A; --stop-soft:#3D1D1A; --ok:#6BD58B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101826; --surface:#182233; --fg:#E8ECF4; --muted:#A3AEC2; --line:#2A3650;
+  --accent:#4FD1C2; --accent-soft:#16343A; --warn:#F2A954; --warn-soft:#3A2B17;
+  --stop:#F5857A; --stop-soft:#3D1D1A; --ok:#6BD58B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.65;margin:0;
+  padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:2rem;line-height:1.3;margin:0;font-weight:700;color:var(--accent);text-wrap:balance}
+h2{font-size:1.35rem;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h3{font-size:1.05rem;margin:0;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.kicker{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px;color:var(--muted);font-size:.95rem}
+.meta b{color:var(--fg);display:block;font-weight:600}
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 8px 8px 0;font-size:.95rem}
+.note.stop{border-color:var(--stop);background:var(--stop-soft)}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.dots{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;margin-right:4px}
+section{border-top:1px solid var(--line);padding-top:24px}
+ol.have{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--accent-soft);font-weight:600}
+tr:last-child td{border-bottom:0}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.step+.step{margin-top:14px}
+.sh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.time{font-family:var(--f-mono);font-size:.82rem;background:var(--accent-soft);color:var(--accent);padding:2px 10px;border-radius:99px;white-space:nowrap}
+.who{font-size:.9rem;color:var(--muted)}
+.chk{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.chk label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:5px;flex:none;accent-color:var(--accent)}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.prog{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--muted)}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+code,.mono{font-family:var(--f-mono);font-size:.88em;background:var(--accent-soft);padding:1px 6px;border-radius:4px}
+details{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+summary{cursor:pointer;padding:12px 16px;font-weight:600}
+details>div{padding:0 16px 16px}
+.tpl{font-size:1.05rem;padding:12px 16px;background:var(--bg);border:1px dashed var(--muted);border-radius:8px}
+.reset{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 12px;cursor:pointer}
+@media (max-width:480px){h1{font-size:1.6rem}body{font-size:16px}}
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <p class="kicker">COM 3505 · Design Studio · สัปดาห์ที่ 1</p>
+    <h1>ใบงานที่ 1 ตลาดปัญหาและการรื้อวิเคราะห์แอป</h1>
+    <div class="meta">
+      <p><b>เวลา</b>พฤหัสบดี 15:30–17:30 · ห้องคอมพิวเตอร์ (onsite)</p>
+      <p><b>ทำกับ</b>ทีมละ 4 คน นั่งโต๊ะคอมพิวเตอร์ติดกัน (ตั้งทีมในกิจกรรมแรก)</p>
+      <p><b>ไฟล์สไลด์ของคาบ</b><a href="https://docs.google.com/presentation/d/1GMx-mRlNitnSpRAoYpV7FWaoO9LCjyH9/edit?usp=sharing" target="_blank" rel="noopener">เปิด Google Slides</a></p>
+      <p><b>ส่งงาน</b>ลิงก์ไฟล์ Figma ของทีมใน <a href="https://classroom.google.com/c/ODk2NTA5NzYwMzQz?cjc=r35k3m7u" target="_blank" rel="noopener">Google Classroom</a> ก่อนคาบสัปดาห์ที่ 2</p>
+    </div>
+    <div class="note"><b>เช็กก่อนเริ่มคาบ</b> ตกลงว่ารอบนี้ใครเป็นคนขับ (Driver) ใครเป็นคนนำทาง (Navigator) แล้วสลับกันทุก 15 นาที
+      คนขับพิมพ์เอง คนนำทางอ่านใบงานและตรวจ งานทั้งคาบทำในไฟล์ Google Slides ของห้อง (ลิงก์ที่หัวหน้านี้) ไม่ใช้กระดาษ
+      ทีมแจ้งสถานะโดยพิมพ์ท้ายชื่อทีมบนสไลด์ของทีม:
+      <span class="dots" style="background:var(--ok)"></span>ไปต่อได้
+      <span class="dots" style="background:var(--warn)"></span>ติดแต่ยังไหว
+      <span class="dots" style="background:var(--stop)"></span>ติดจนหยุดเดิน.
+      ติดเกิน 10 นาที ให้ถามทีมข้างเคียงก่อน แล้วค่อยเรียกอาจารย์</div>
+  </header>
+
+  <section>
+    <h2>จบใบงานนี้ทีมจะมี</h2>
+    <ol class="have">
+      <li><b>โจทย์ชุมชน 1 โจทย์</b> พร้อมกลุ่มผู้ใช้ที่ทีมสนใจ</li>
+      <li><b>Heuristic Teardown 1 แอป</b> ปัญหาอย่างน้อย 5 จุด มีภาพหน้าจอและระบุว่าผิดหลักข้อไหน</li>
+      <li><b>How Might We 3 ข้อ</b> ที่ทีมโหวตเลือกมา 1 ข้อ</li>
+      <li><b>ไฟล์ Figma ของทีม</b> ที่เปิดดูได้ มีหน้า Cover และหน้า Problem ตามแบบในขั้นที่ 4</li>
+    </ol>
+    <div class="note stop" style="margin-top:16px"><b>วันนี้ทำถึงแค่ตั้งโจทย์และวิเคราะห์ปัญหา</b> ยังไม่ต้องออกแบบหน้าจอ
+      Wireframe เป็นของสัปดาห์ที่ 7 ถ้าลงมือวาดก่อน ทีมจะออกแบบโดยยังไม่เข้าใจผู้ใช้</div>
+  </section>
+
+  <section>
+    <h2>ต้องมีก่อนเริ่ม</h2>
+    <div class="tw"><table>
+      <tr><th style="width:34%">ต้องมี</th><th>ถ้ายังไม่มี ให้ทำอย่างไร</th></tr>
+      <tr><td>คอมพิวเตอร์ประจำห้อง 1 เครื่องต่อคู่</td><td>นั่งติดกันในทีม ถ้าเครื่องเปิดไม่ได้หรือเข้าอินเทอร์เน็ตไม่ได้ แจ้งอาจารย์ทันที</td></tr>
+      <tr><td>บัญชี Figma</td><td>สมัครฟรีที่ <a href="https://www.figma.com" target="_blank" rel="noopener">figma.com</a> ด้วยอีเมลที่ใช้ได้จริง สมัครให้เสร็จก่อนเข้าห้อง เพราะเครื่องในห้องเป็นเครื่องกลาง ต้อง Sign out ทุกครั้งก่อนออกจากห้อง</td></tr>
+      <tr><td>มือถือพร้อมแอปที่ใช้ทุกวัน</td><td>ใช้แอปของเพื่อนในทีมได้ ขอแค่ทดสอบจริงบนเครื่อง ไม่ใช่นึกเอา ภาพหน้าจอจากมือถือส่งเข้าคอมพิวเตอร์ผ่าน Google Drive หรือ LINE เวอร์ชันเว็บ</td></tr>
+      <tr><td>ไฟล์ Google Slides ของห้อง</td><td>เปิดจาก <a href="https://docs.google.com/presentation/d/1GMx-mRlNitnSpRAoYpV7FWaoO9LCjyH9/edit?usp=sharing" target="_blank" rel="noopener">ลิงก์ไฟล์สไลด์</a> ด้วยบัญชี Google ถ้าเปิดแล้วเป็นโหมดดูอย่างเดียว แจ้งอาจารย์ให้ปรับสิทธิ์เป็นแก้ไขได้</td></tr>
+      <tr><td>สิทธิ์เข้า Google Classroom ของวิชา</td><td>เข้าด้วยลิงก์ด้านบน ถ้าเข้าไม่ได้ แจ้งอาจารย์ในคาบ</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sh" style="justify-content:space-between;margin-bottom:6px">
+      <h2 style="margin:0">ขั้นตอนในคาบ</h2>
+      <button class="reset" id="reset" type="button">ล้างเครื่องหมายที่ติ๊ก</button>
+    </div>
+    <div class="prog" style="margin-bottom:14px"><div class="bar"><i id="bar"></i></div><span id="pt">0 / 0</span></div>
+
+    <article class="step">
+      <div class="sh"><span class="time">15:30–15:55</span><h3>ขั้นที่ 1 Problem Market</h3></div>
+      <p class="who">ทั้งห้อง แล้วจับทีม</p>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>เปิดไฟล์ Google Slides ของห้อง ไปที่สไลด์ 2 อ่านการ์ดโจทย์ชุมชนให้ครบทุกใบ</span></label></li>
+        <li><label><input type="checkbox"><span>พิมพ์ชื่อตนเองในช่อง "ผู้สนใจ" ของโจทย์ที่อยากทำที่สุด คนละ 1 โจทย์ คนที่พิมพ์ชื่อแรกของโจทย์เป็นหัวหน้าทีมชั่วคราว</span></label></li>
+        <li><label><input type="checkbox"><span>รวมทีมละ 4 คนตามโจทย์เดียวกัน นั่งโต๊ะติดกัน แล้วเปิดสไลด์ของทีมตนเอง (ทีม 1–5) พิมพ์ชื่อทีมและโจทย์</span></label></li>
+        <li><label><input type="checkbox"><span>ระบุกลุ่มผู้ใช้ 1 ประโยค เช่น "ผู้สูงอายุในหมู่บ้านที่ใช้มือถือไม่คล่อง"</span></label></li>
+      </ul>
+    </article>
+
+    <article class="step">
+      <div class="sh"><span class="time">15:55–16:40</span><h3>ขั้นที่ 2 Expert Jigsaw: Heuristic Teardown</h3></div>
+      <p class="who">คนละ 2 ข้อ · ประชุมผู้เชี่ยวชาญ 15 นาที แล้วกลับทีม 30 นาที</p>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>แบ่งหลักการ 10 ข้อ (ตารางอ้างอิงด้านล่าง) ในทีม ทีม 4 คนแบ่งเป็น 3, 3, 2 และ 2 ข้อ แล้วพิมพ์ชื่อและทีมของตนในแถวของข้อนั้นที่สไลด์ 3</span></label></li>
+        <li><label><input type="checkbox"><span>รอบผู้เชี่ยวชาญ: ไปนั่งกับคนที่ได้ข้อเดียวกันจากทีมอื่น ช่วยกันหาตัวอย่างดีและไม่ดีของข้อนั้น 15 นาที</span></label></li>
+        <li><label><input type="checkbox"><span>กลับทีม สอนเพื่อนว่าข้อของตนคืออะไร ใช้ตัวอย่างจากรอบผู้เชี่ยวชาญ</span></label></li>
+        <li><label><input type="checkbox"><span>เลือกแอปที่ทีมใช้ร่วมกัน 1 แอป (แอปที่ผู้ใช้กลุ่มเป้าหมายน่าจะใช้) ทดสอบบนมือถือจริง</span></label></li>
+        <li><label><input type="checkbox"><span>จับภาพหน้าจอปัญหาอย่างน้อย 5 จุด วางลงช่อง "ภาพหน้าจอ" ในสไลด์ Teardown ของทีมด้วย Ctrl+V แล้วพิมพ์ข้างภาพ: เกิดอะไรขึ้น, ผิดหลักข้อไหน, ผู้ใช้กลุ่มเราเสียอะไร</span></label></li>
+        <li><label><input type="checkbox"><span>ให้ระดับความรุนแรงแต่ละจุด 1 (เล็กน้อย) ถึง 3 (ใช้งานต่อไม่ได้) ในช่อง "ระดับ"</span></label></li>
+      </ul>
+      <details>
+        <summary>ตารางอ้างอิง Heuristic 10 ข้อของ Nielsen</summary>
+        <div><div class="tw"><table>
+          <tr><th>ข้อ</th><th>หลักการ</th><th>ถามตัวเองว่า</th></tr>
+          <tr><td>1</td><td>การมองเห็นสถานะของระบบ</td><td>ผู้ใช้รู้ไหมว่าระบบกำลังทำอะไร</td></tr>
+          <tr><td>2</td><td>ความสอดคล้องกับโลกจริง</td><td>ภาษาและสัญลักษณ์เป็นแบบที่ผู้ใช้คุ้น</td></tr>
+          <tr><td>3</td><td>ผู้ใช้ควบคุมและย้อนกลับได้</td><td>กดผิดแล้วออกหรือยกเลิกได้ง่ายไหม</td></tr>
+          <tr><td>4</td><td>ความคงเส้นคงวา</td><td>สิ่งที่หน้าตาเหมือนกัน ทำงานเหมือนกันหรือไม่</td></tr>
+          <tr><td>5</td><td>การป้องกันข้อผิดพลาด</td><td>ระบบกันไม่ให้ผิดตั้งแต่แรกหรือยัง</td></tr>
+          <tr><td>6</td><td>การจดจำดีกว่าการจำเอง</td><td>ผู้ใช้ต้องจำข้อมูลข้ามหน้าไหม</td></tr>
+          <tr><td>7</td><td>ความยืดหยุ่นและประสิทธิภาพ</td><td>ทั้งมือใหม่และคนคล่องใช้ได้สะดวก</td></tr>
+          <tr><td>8</td><td>ความเรียบง่ายและความงาม</td><td>มีข้อมูลที่ไม่จำเป็นรบกวนอยู่ไหม</td></tr>
+          <tr><td>9</td><td>ช่วยให้รู้จักข้อผิดพลาดและแก้ได้</td><td>ข้อความผิดพลาดบอกวิธีแก้ด้วยภาษาคน</td></tr>
+          <tr><td>10</td><td>ความช่วยเหลือและเอกสาร</td><td>หาวิธีใช้เจอเมื่อติดขัดไหม</td></tr>
+        </table></div></div>
+      </details>
+    </article>
+
+    <article class="step">
+      <div class="sh"><span class="time">16:40–17:05</span><h3>ขั้นที่ 3 How Might We</h3></div>
+      <p class="who">ทีม · พิมพ์เงียบก่อนคุย</p>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>เลือกปัญหาที่รุนแรงที่สุด 2–3 จุดจากขั้นที่ 2</span></label></li>
+        <li><label><input type="checkbox"><span>แต่ละคนเขียน HMW คนละ 2 ข้อ 5 นาที ตามแบบด้านล่าง โดยจดในโน้ตของเครื่องตนเองก่อน ยังไม่แชร์ เพื่อไม่ให้ตามกัน</span></label></li>
+        <li><label><input type="checkbox"><span>พิมพ์ลงตาราง HMW ในสไลด์ "โจทย์และ HMW" ของทีม อ่านร่วมกัน รวมข้อที่ซ้ำ เหลืออย่างน้อย 3 ข้อ</span></label></li>
+        <li><label><input type="checkbox"><span>โหวตโดยพิมพ์ ● ต่อท้ายข้อที่ชอบ คนละ 2 ดวง เลือกข้อที่ทีมจะใช้ต่อไปตลอดเทอม 1 ข้อ แล้วพิมพ์ไว้ที่ "ข้อที่เลือกไปต่อ"</span></label></li>
+      </ul>
+      <p class="tpl">เราจะ <b>[ทำอะไร]</b> ให้ <b>[ผู้ใช้กลุ่มไหน]</b> <b>[ได้ผลอย่างไร]</b> ได้อย่างไร</p>
+      <p class="who">ตัวอย่าง: เราจะทำให้ผู้สูงอายุในหมู่บ้านยืนยันตัวตนบนมือถือได้โดยไม่ต้องพึ่งลูกหลานได้อย่างไร
+        ถ้าแคบเกินไปจะไม่เหลือทางออกให้คิด ถ้ากว้างเกินไปจะไม่รู้ว่าเริ่มตรงไหน</p>
+    </article>
+
+    <article class="step">
+      <div class="sh"><span class="time">17:05–17:20</span><h3>ขั้นที่ 4 ตั้งไฟล์ Figma ของทีม</h3></div>
+      <p class="who">Driver-Navigator · สลับกันที่กลางขั้นตอน</p>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>Driver สร้างไฟล์ใหม่ ตั้งชื่อ <code>COM3505_ชื่อทีม</code></span></label></li>
+        <li><label><input type="checkbox"><span>หน้าแรกชื่อ <code>Cover</code> ใส่ชื่อทีม สมาชิก และโจทย์ชุมชน</span></label></li>
+        <li><label><input type="checkbox"><span>หน้าที่สองชื่อ <code>Problem</code> วางภาพหน้าจอปัญหา 5 จุดพร้อมข้อความ และ HMW ที่เลือก</span></label></li>
+        <li><label><input type="checkbox"><span>กด Share ตั้งสิทธิ์เป็น "Anyone with the link can view" แล้วคัดลอกลิงก์</span></label></li>
+        <li><label><input type="checkbox"><span>สลับ Driver ให้ Navigator เปิดลิงก์ในเครื่องตัวเองหรือมือถือเพื่อยืนยันว่าเปิดได้จริง</span></label></li>
+        <li><label><input type="checkbox"><span>ก่อนออกจากห้อง Sign out จาก Figma, Google และ LINE บนคอมพิวเตอร์ แล้วปิดเบราว์เซอร์ทุกหน้าต่าง</span></label></li>
+      </ul>
+    </article>
+
+    <article class="step">
+      <div class="sh"><span class="time">17:20–17:30</span><h3>ขั้นที่ 5 Exit Ticket</h3></div>
+      <p class="who">ทำคนเดียว ก่อนออกจากห้อง</p>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>เปิดสไลด์ Exit Ticket (สไลด์สุดท้าย) พิมพ์ชื่อของตนในแถวว่าง</span></label></li>
+        <li><label><input type="checkbox"><span>พิมพ์ 1 คำที่อธิบายความรู้สึกของคาบนี้</span></label></li>
+        <li><label><input type="checkbox"><span>พิมพ์จุดที่ยังสับสนที่สุด 1 ข้อ (Muddiest Point)</span></label></li>
+        <li><label><input type="checkbox"><span>วางลิงก์ Figma ของทีมลงใน Classroom (คนเดียวต่อทีม)</span></label></li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>ตัวอย่างงานของทีมสมมติ</h2>
+    <p style="color:var(--muted);font-size:.95rem;margin-bottom:12px">ดูเป็นแนวทางว่างานที่ดีละเอียดแค่ไหน อย่าลอกหัวข้อ ทีมต้องใช้โจทย์ ผู้ใช้ และแอปของตนเอง แอปในตัวอย่างเป็นแอปสมมติ</p>
+    <details>
+      <summary>ทีม "คิวสบาย" · ผลงานครบทั้ง 4 ชิ้น</summary>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div>
+          <h3>1. โจทย์และผู้ใช้</h3>
+          <p>โจทย์ชุมชน: ลดการรอคิวที่โรงพยาบาลส่งเสริมสุขภาพตำบล<br>
+          ผู้ใช้: ผู้สูงอายุอายุ 60 ปีขึ้นไปในหมู่บ้าน ที่ใช้มือถือได้แค่โทรและ LINE</p>
+        </div>
+        <div>
+          <h3>2. Heuristic Teardown ของแอป "จองคิวหมอ" (สมมติ)</h3>
+          <div class="tw" style="margin-top:8px"><table style="min-width:640px">
+            <tr><th>จุด</th><th>เกิดอะไรขึ้น</th><th>ผิดหลักข้อ</th><th>ผู้ใช้เสียอะไร</th><th>ระดับ</th></tr>
+            <tr><td>1</td><td>ปุ่ม "ยืนยันนัด" เล็กและสีเทาอ่อน ดูเหมือนปุ่มที่กดไม่ได้</td><td>ข้อ 1 สถานะของระบบ</td><td>ไม่กล้ากด จองไม่สำเร็จ</td><td>3</td></tr>
+            <tr><td>2</td><td>ขอกรอกเลข 13 หลักและวันเกิดทุกครั้งที่เข้า</td><td>ข้อ 6 จดจำดีกว่าจำเอง</td><td>พิมพ์ผิดบ่อย ต้องพึ่งลูกหลาน</td><td>2</td></tr>
+            <tr><td>3</td><td>ข้อความ "Error 403" ไม่บอกวิธีแก้</td><td>ข้อ 9 ข้อผิดพลาดแก้ได้</td><td>ไม่รู้ว่าผิดที่ตนหรือที่ระบบ เลิกใช้</td><td>3</td></tr>
+            <tr><td>4</td><td>กดยกเลิกนัดแล้วไม่มีข้อความยืนยัน</td><td>ข้อ 3 ควบคุมและย้อนกลับได้</td><td>ไม่แน่ใจว่านัดถูกยกเลิกหรือยัง</td><td>2</td></tr>
+            <tr><td>5</td><td>เมนูใช้คำว่า "Appointment" และ "Dashboard"</td><td>ข้อ 2 โลกจริง</td><td>ไม่เข้าใจว่าเมนูไหนคือจองคิว</td><td>2</td></tr>
+          </table></div>
+          <p class="who" style="margin-top:6px">ในงานจริงแต่ละจุดต้องมีภาพหน้าจอวางคู่กับตาราง</p>
+        </div>
+        <div>
+          <h3>3. How Might We</h3>
+          <ul style="margin:6px 0 0;padding-left:1.3em">
+            <li>เราจะทำให้ผู้สูงอายุรู้ว่าจองคิวสำเร็จแล้วโดยไม่ต้องโทรถามได้อย่างไร</li>
+            <li>เราจะลดข้อมูลที่ผู้สูงอายุต้องพิมพ์ซ้ำทุกครั้งได้อย่างไร</li>
+            <li><b>เราจะทำให้ผู้สูงอายุในหมู่บ้านจองคิวและตรวจสอบนัดด้วยตนเองได้ โดยไม่ต้องพึ่งลูกหลานได้อย่างไร</b> (ข้อที่ทีมโหวตเลือก 5 ดอทจาก 8)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>4. ไฟล์ Figma</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px">
+            <div class="tw" style="padding:12px"><p class="kicker">หน้า Cover</p><p style="font-size:.92rem">ทีม คิวสบาย · สมาชิก 5 คน · โจทย์: ลดการรอคิวที่ รพ.สต.</p></div>
+            <div class="tw" style="padding:12px"><p class="kicker">หน้า Problem</p><p style="font-size:.92rem">ภาพหน้าจอ 5 จุดเรียงซ้ายไปขวา ใต้ภาพมีข้อความและป้ายระดับ · HMW ที่เลือกอยู่กรอบด้านบน</p></div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>ตรวจก่อนส่ง</h2>
+    <div class="tw"><table>
+      <tr><th style="width:34%">รายการ</th><th>ผ่านเมื่อ</th></tr>
+      <tr><td>โจทย์และผู้ใช้</td><td>ระบุกลุ่มผู้ใช้ได้เป็นประโยคเดียว ไม่ใช่ "ทุกคน"</td></tr>
+      <tr><td>Heuristic Teardown</td><td>ปัญหาอย่างน้อย 5 จุด ทุกจุดมีภาพ ข้อหลักการ และคะแนนความรุนแรง</td></tr>
+      <tr><td>How Might We</td><td>มีข้อที่เลือก 1 ข้อ เขียนตามแบบ ไม่ได้บอกทางออกไว้ในคำถาม</td></tr>
+      <tr><td>ไฟล์ Figma</td><td>มีหน้า Cover และ Problem เปิดได้โดยไม่ต้องล็อกอิน</td></tr>
+    </table></div>
+    <div class="note warn" style="margin-top:16px"><b>ต่อสัปดาห์ที่ 2</b> นำโจทย์และ HMW ของทีมไปเขียน Interview Guide
+      เพื่อสัมภาษณ์ผู้ใช้จริง ถ้ายังหาผู้ใช้ไม่ได้ ให้เริ่มคิดว่าจะขอใครสัมภาษณ์ได้ก่อนคาบหน้า</div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var K='com3505-w1-checks', boxes=[].slice.call(document.querySelectorAll('.chk input'));
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  boxes.forEach(function(b,i){b.id='c'+i; if(saved[i])b.checked=true; b.addEventListener('change',update)});
+  function update(){
+    var n=boxes.filter(function(b){return b.checked}).length, s={};
+    boxes.forEach(function(b,i){if(b.checked)s[i]=1});
+    try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}
+    document.getElementById('bar').style.width=(n/boxes.length*100)+'%';
+    document.getElementById('pt').textContent=n+' / '+boxes.length;
+  }
+  document.getElementById('reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});update()});
+  update();
+})();
+</script>
+
+</body></html>

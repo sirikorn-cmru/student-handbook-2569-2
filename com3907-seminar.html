@@ -1,0 +1,311 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>คู่มือผู้เรียน COM 3907</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; a navy "this week" card leads, then shortcuts, outcomes, weekly list, scoring. */
+:root{
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#14213D; --muted:#566074; --line:#DCE1E9;
+  --navy:#14213D; --on-navy:#EEF1F7; --on-navy-muted:#B5BFD3;
+  --orange:#E8833A; --orange-text:#A8480C; --teal:#0F766E; --teal-soft:#DDF1EE; --amber-soft:#FCE9D6;
+  --font:'Sarabun',Tahoma,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1526; --surface:#16213A; --ink:#EAEEF6; --muted:#A3AEC4; --line:#2A3858;
+  --navy:#1E2D52; --on-navy:#EEF1F7; --on-navy-muted:#B5BFD3;
+  --orange:#F0A15F; --orange-text:#F4B27A; --teal:#47BDB0; --teal-soft:#16393A; --amber-soft:#3A2A1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1526; --surface:#16213A; --ink:#EAEEF6; --muted:#A3AEC4; --line:#2A3858;
+  --navy:#1E2D52; --on-navy:#EEF1F7; --on-navy-muted:#B5BFD3;
+  --orange:#F0A15F; --orange-text:#F4B27A; --teal:#47BDB0; --teal-soft:#16393A; --amber-soft:#3A2A1A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;
+  padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+p{margin:0}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--orange-text);text-transform:uppercase}
+header{display:flex;flex-direction:column;gap:10px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:700}
+.sub{color:var(--muted);font-size:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin:12px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+.meta div{min-width:0}
+.meta dt{font-size:13px;color:var(--muted);font-weight:600}
+.meta dd{margin:0;font-size:16px}
+h2{font-size:22px;font-weight:700}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head span{font-size:14px;color:var(--muted)}
+
+/* this week */
+.now{background:var(--navy);color:var(--on-navy);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.now-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.now-label{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--orange)}
+.now label{font-size:14px;color:var(--on-navy-muted);display:flex;gap:8px;align-items:center}
+.now select{font:inherit;font-size:15px;background:transparent;color:var(--on-navy);border:1px solid var(--on-navy-muted);border-radius:8px;padding:4px 8px}
+.now select option{color:#14213D}
+.now h3{font-size:22px;font-weight:700}
+.now-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 24px}
+.now-grid div{min-width:0}
+.now-grid b{display:block;font-size:13px;color:var(--on-navy-muted);font-weight:600}
+.now-grid span{font-size:16px}
+
+/* shortcuts */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.link{display:flex;flex-direction:column;gap:2px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);min-width:0}
+a.link:hover,a.link:focus-visible{border-color:var(--teal);outline:2px solid var(--teal);outline-offset:1px}
+.link strong{font-size:16px}
+.link small{font-size:14px;color:var(--muted)}
+.link.off{opacity:.65;border-style:dashed}
+
+/* outcomes */
+.clo{display:grid;gap:10px}
+.clo-row{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.clo-code{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--teal)}
+.clo-row p{font-size:16px;min-width:0}
+.bloom{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--muted)}
+
+/* weekly list */
+.weeks{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.wk{display:grid;grid-template-columns:52px 1fr auto;gap:6px 14px;padding:14px 16px;border-top:1px solid var(--line);align-items:start}
+.wk:first-child{border-top:none}
+.wk-n{font-family:var(--mono);font-weight:600;font-size:18px;color:var(--muted)}
+.wk-main{min-width:0;display:flex;flex-direction:column;gap:4px}
+.wk-main h3{font-size:17px;font-weight:600}
+.wk-main p{font-size:15px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.wk.done .st{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+.wk.now-wk{background:var(--amber-soft)}
+.wk.now-wk .st{background:var(--orange);color:#14213D;border-color:transparent}
+.wk.now-wk .wk-n{color:var(--orange-text)}
+.wk.exam .wk-main h3{color:var(--orange-text)}
+@media (max-width:520px){.wk{grid-template-columns:40px 1fr}.wk .st{grid-column:2;justify-self:start}}
+
+/* week cards */
+.wcards{display:flex;flex-direction:column;gap:14px}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.wcard.now-wk{border-color:var(--orange);background:var(--amber-soft)}
+.wcard.exam .wc-title h3{color:var(--orange-text)}
+.wcard.done .st{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+.wcard.now-wk .st{background:var(--orange);color:#14213D;border-color:transparent}
+.wc-head{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:start}
+.wc-n{text-align:center;border:1px solid var(--line);border-radius:10px;padding:4px 0;background:var(--surface)}
+.wc-n small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.wc-n b{font-family:var(--mono);font-size:24px;line-height:1.2}
+.wc-title{min-width:0;display:flex;flex-direction:column;gap:4px}
+.wc-title h3{font-size:18px;font-weight:700}
+.wc-title p{font-size:15px;color:var(--muted)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.slot{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--bg);min-width:0}
+.slot h4{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.slot.act h4{color:var(--orange-text)}
+.slot.hw h4{color:var(--teal)}
+.slot p{font-size:15px}
+.slot .due{font-size:14px;font-weight:600;color:var(--teal)}
+.btn{display:inline-flex;align-self:flex-start;font-weight:600;font-size:14px;padding:6px 12px;border-radius:8px;background:var(--orange);color:#14213D;text-decoration:none}
+a.btn:hover,a.btn:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.btn.off{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.brief{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.brief summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--teal);display:block}
+.brief-body{display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:15px}
+.brief-body h5{margin:8px 0 0;font-size:14px;font-family:var(--mono);color:var(--orange-text)}
+.brief-body ol,.brief-body ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:2px}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;min-width:560px;width:100%;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--teal-soft);color:var(--teal)}
+@media (max-width:520px){.wc-head{grid-template-columns:52px 1fr}.wc-head .st{grid-column:2;justify-self:start}}
+
+/* scoring */
+.score{display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 12px;align-items:center}
+.sc-name{font-size:15px;min-width:0}
+.sc-name em{font-style:normal;font-family:var(--mono);font-weight:600;font-size:13px;color:var(--teal);margin-right:6px}
+.sc-n{font-family:var(--mono);font-weight:600;text-align:right}
+.bar{grid-column:1 / -1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar i.exam{background:var(--orange)}
+.total{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px;font-weight:700}
+.grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.gd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.gd b{display:block;font-size:20px}
+.gd span{font-family:var(--mono);font-size:13px;color:var(--muted)}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">คู่มือผู้เรียน · ภาคเรียนที่ 2/2569</span>
+    <h1>COM 3907 การสัมมนาทางคอมพิวเตอร์ศึกษา</h1>
+    <p class="sub">Seminar in Computer Education · มหาวิทยาลัยราชภัฏเชียงใหม่</p>
+    <dl class="meta">
+      <div><dt>ผู้สอน</dt><dd>อาจารย์ศิริกรณ์ กันขัติ์</dd></div>
+      <div><dt>หน่วยกิต</dt><dd>1(1-0-3) · สัมมนา 1 ชม. + ศึกษาเอง 3 ชม./สัปดาห์</dd></div>
+      <div><dt>เวลาเรียน</dt><dd>หมู่ 51 จันทร์ 09:30-10:30 · หมู่ 52 จันทร์ 10:30-11:30 · SCI1-503</dd></div>
+      <div><dt>รูปแบบการเรียน</dt><dd>อ่านเชิงวิพากษ์ นำเสนอ และนำอภิปราย</dd></div>
+    </dl>
+  </header>
+
+  <section class="sec" aria-labelledby="h-now">
+    <h2 id="h-now" hidden>สัปดาห์นี้</h2>
+    <div class="now" id="now"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-links">
+    <div class="sec-head"><h2 id="h-links">ลิงก์ทางลัด</h2></div>
+    <div class="links" id="links"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-clo">
+    <div class="sec-head"><h2 id="h-clo">ผลการเรียนรู้ 5 ด้าน</h2><span>เมื่อจบวิชา ผู้เรียนต้องทำสิ่งเหล่านี้ได้</span></div>
+    <div class="clo" id="clo"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-wk">
+    <div class="sec-head"><h2 id="h-wk">ตารางเรียนรายสัปดาห์</h2><span>17 สัปดาห์ · นำเสนอกลางภาคสัปดาห์ที่ 8 · สัมมนากลุ่มสัปดาห์ที่ 12-15 · ปลายภาคสัปดาห์ที่ 17</span></div>
+    <div class="wcards" id="weeks"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-sc">
+    <div class="sec-head"><h2 id="h-sc">เกณฑ์คะแนน</h2><span>รวม 100 คะแนน</span></div>
+    <div class="score" id="score"></div>
+    <div class="grades" id="grades" aria-label="เกณฑ์การตัดเกรด"></div>
+  </section>
+
+  <footer>อัปเดตตามรายละเอียดรายวิชา (มคอ.3) ฉบับวันที่ 26 ตุลาคม 2569 · หัวข้อแนวโน้มสัปดาห์ที่ 4-11 ปรับตามความสนใจของนักศึกษาได้ อาจารย์จะแจ้งในชั้นเรียน</footer>
+</div>
+
+<script>
+/* ใส่ลิงก์จริงที่นี่ ช่องที่ว่างจะแสดงเป็นกรอบประ */
+var LINKS=[
+  {t:'สไลด์สัปดาห์ที่ 1',d:'ปฐมนิเทศ ลักษณะของการสัมมนา และเกณฑ์คะแนน',u:'slides/com3907-w01.pdf'},
+  {t:'Google Classroom',d:'ประกาศ ส่งรายงาน และเอกสารประกอบ',u:'https://classroom.google.com/c/ODk2MDMzNjk1Mjc0?cjc=rp6fd6kz'},
+  {t:'เช็กชื่อเข้าเรียน',d:'กรอกรหัสประจำคาบที่อาจารย์แสดงบนจอ เลือกวิชา COM 3907',u:'https://docs.google.com/forms/d/e/1FAIpQLSdFvL20e8MZ_D5t5yxdXk-kq4uy18fdwSPVJR_6bv8dygKMxg/viewform'},
+  {t:'มคอ.3 รายวิชา',d:'รายละเอียดรายวิชาฉบับเต็ม',u:'https://drive.google.com/file/d/1nK6Az55El4LlVCi7efTrUS90RBjOTQTy/view?usp=drive_link'}
+];
+var CLOS=[
+ ['ด้าน 1','คุณธรรม จริยธรรม','มีวินัย ตรงต่อเวลา รับผิดชอบงานกลุ่ม ไม่คัดลอกผลงาน อ้างอิงแหล่งที่มาถูกต้อง และเคารพความเห็นที่ต่างกันในการอภิปราย'],
+ ['ด้าน 2','ความรู้','เข้าใจความก้าวหน้าและแนวโน้มทางคอมพิวเตอร์ศึกษา รู้วิธีสืบค้น ประเมินความน่าเชื่อถือ และอ้างอิงแหล่งความรู้ดิจิทัล และเข้าใจกระบวนการสัมมนาเชิงวิชาการ'],
+ ['ด้าน 3','ทักษะทางปัญญา','อ่านและวิพากษ์งานวิชาการอย่างมีวิจารณญาณ วิเคราะห์ สังเคราะห์ และสรุปประเด็น พร้อมประยุกต์ความรู้กับบริบทการศึกษา'],
+ ['ด้าน 4','ความสัมพันธ์ระหว่างบุคคลและความรับผิดชอบ','ทำงานเป็นทีม ทำหน้าที่ผู้นำอภิปรายและผู้ตามได้เหมาะสม รับผิดชอบบทบาทของตน และพัฒนาการเรียนรู้ของตนเองต่อเนื่อง'],
+ ['ด้าน 5','การวิเคราะห์เชิงตัวเลข การสื่อสาร และเทคโนโลยีสารสนเทศ','สืบค้นด้วยฐานข้อมูลและเครื่องมือจัดการอ้างอิง สื่อสารเชิงวิชาการทั้งการพูดและการเขียน เลือกสื่อนำเสนอเหมาะสม และตีความสถิติในงานวิจัยเบื้องต้น']
+];
+var W=[
+ ['ด้าน1','ปฐมนิเทศ ลักษณะและความสำคัญของการสัมมนา','แนวทางการเรียน เกณฑ์การให้คะแนน และกติกาการอภิปราย','แนะนำรายวิชา กำหนดกลุ่มและหัวข้อที่สนใจ'],
+ ['ด้าน2 ด้าน5','แหล่งความรู้ดิจิทัลและการสืบค้น','TCI/ThaiJO, Google Scholar, ฐานข้อมูลสาธารณะ และการประเมินความน่าเชื่อถือ','ฝึกสืบค้นบทความ 3 เรื่อง'],
+ ['ด้าน1 ด้าน2','การอ่านเชิงวิพากษ์ การสรุปบทความ และการอ้างอิง','การอ่านเชิงวิพากษ์ การเขียนสรุปบทความ การอ้างอิง APA 7 และจริยธรรมทางวิชาการ','ฝึกเขียนสรุปบทความ (รายงานสรุปครั้งที่ 1)'],
+ ['ด้าน2 ด้าน3','แนวโน้ม 1: ปัญญาประดิษฐ์และ Generative AI','AI และ Generative AI กับการเรียนการสอนคอมพิวเตอร์','อภิปรายบทความ'],
+ ['ด้าน2 ด้าน3','แนวโน้ม 2: การคิดเชิงคำนวณ','Computational Thinking และการสอนเขียนโปรแกรมหรือวิทยาการคำนวณ','อภิปรายกรณีศึกษา'],
+ ['ด้าน2 ด้าน3','แนวโน้ม 3: เทคโนโลยีการศึกษา','เทคโนโลยีการศึกษา, LMS และ Learning Analytics','อภิปราย (รายงานสรุปครั้งที่ 2)'],
+ ['ด้าน5','เทคนิคการนำเสนอและการนำอภิปราย','การนำเสนอ การนำอภิปราย (Facilitation) และการเลือกหัวข้อสัมมนากลุ่ม','Workshop ฝึกนำเสนอสั้น 5 นาที'],
+ ['ด้าน3 ด้าน5','ประเมินกลางภาค: นำเสนอและวิพากษ์บทความครั้งที่ 1','นักศึกษานำเสนอบทความ ตอบคำถาม และวิพากษ์งานของเพื่อน','นำเสนอและอภิปราย ประเมินด้วย Rubric',1],
+ ['ด้าน2 ด้าน3','แนวโน้ม 4: สื่อดิจิทัลและเทคโนโลยีสมจริง','AR/VR และการเรียนรู้ผ่านเกม','อภิปราย'],
+ ['ด้าน1 ด้าน2 ด้าน3','แนวโน้ม 5: ความเป็นพลเมืองดิจิทัล','จริยธรรม ความเป็นส่วนตัว และความปลอดภัยไซเบอร์','อภิปรายกรณีศึกษา (รายงานสรุปครั้งที่ 3)'],
+ ['ด้าน2 ด้าน3','แนวโน้ม 6: นวัตกรรมคอมพิวเตอร์เพื่อการศึกษา','IoT, Cloud และ Data เพื่อการศึกษา','อภิปราย'],
+ ['ด้าน3 ด้าน4 ด้าน5','สัมมนานักศึกษา ครั้งที่ 1 (กลุ่ม 1-2)','นำเสนอและอภิปรายหัวข้อสัมมนาของกลุ่ม','นักศึกษานำเสนอ ผู้นำอภิปรายหมุนเวียน'],
+ ['ด้าน3 ด้าน4 ด้าน5','สัมมนานักศึกษา ครั้งที่ 2 (กลุ่ม 3-4)','นำเสนอและอภิปรายหัวข้อสัมมนาของกลุ่ม','นักศึกษานำเสนอ ผู้นำอภิปรายหมุนเวียน'],
+ ['ด้าน3 ด้าน4 ด้าน5','สัมมนานักศึกษา ครั้งที่ 3 (กลุ่ม 5-6)','นำเสนอและอภิปรายหัวข้อสัมมนาของกลุ่ม','นักศึกษานำเสนอ ผู้นำอภิปรายหมุนเวียน'],
+ ['ด้าน3 ด้าน4 ด้าน5','สัมมนานักศึกษา ครั้งที่ 4 (กลุ่มที่เหลือ) และสรุปข้อค้นพบ','นำเสนอ อภิปราย และสรุปข้อค้นพบร่วมกันทั้งห้อง','นำเสนอ สรุปประเด็นเชิงวิชาการ'],
+ ['ด้าน2 ด้าน3','ทบทวน ให้ข้อมูลป้อนกลับ และปรับปรุงรายงาน','ให้คำปรึกษารายกลุ่มเพื่อปรับปรุงรายงานสัมมนาฉบับสมบูรณ์','Workshop และให้คำปรึกษารายกลุ่ม'],
+ ['ด้าน2 ด้าน5','สอบปลายภาค','ส่งรายงานสัมมนาฉบับสมบูรณ์ และสอบปากเปล่าหรือนำเสนอสรุป','ตามปฏิทินมหาวิทยาลัย',1]
+];
+var SC=[
+ ['ด้าน 1','คุณธรรม จริยธรรม: การเข้าชั้นเรียน ความตรงต่อเวลา และการอ้างอิงถูกต้อง',10],
+ ['ด้าน 2','ความรู้: รายงานสรุปบทความ 3 ครั้ง (สัปดาห์ 3, 6, 10) และรายงานสัมมนาฉบับสมบูรณ์ (สัปดาห์ 17)',25],
+ ['ด้าน 3','ทักษะทางปัญญา: การวิพากษ์บทความ การตั้งคำถามและการอภิปราย (สัปดาห์ 4-16)',25],
+ ['ด้าน 4','ความสัมพันธ์และความรับผิดชอบ: งานกลุ่ม บทบาทผู้นำอภิปราย และการประเมินโดยเพื่อน (สัปดาห์ 12-15)',15],
+ ['ด้าน 5','การสื่อสารและเทคโนโลยี: นำเสนอครั้งที่ 1 กลางภาค (สัปดาห์ 8) และสัมมนากลุ่ม (สัปดาห์ 12-15) ประเมินด้วย Rubric',25]
+];
+/* รายละเอียดรายสัปดาห์: [กิจกรรมในคาบ, ลิงก์สไลด์, ลิงก์ใบงาน, งานระหว่างสัปดาห์, กำหนดส่ง] ใส่ลิงก์ได้ที่นี่ */
+var D=[
+ ['Syllabus Speed-Dating อ่านเกณฑ์แล้วถามตอบเป็นคู่ ตกลงกติกาการอภิปรายร่วมกัน และเขียนหัวข้อที่สนใจ','slides/com3907-w01.pdf','','เลือกหัวข้อที่สนใจ 3 หัวข้อ พร้อมเหตุผลสั้น ๆ ข้อละ 1-2 ประโยค','ส่งก่อนสัปดาห์ที่ 2'],
+ ['ฝึกสืบค้นบทความ 3 เรื่อง ประเมินความน่าเชื่อถือด้วยรายการตรวจ','slides/com3907-w02.pdf','','เลือกบทความ 1 เรื่องที่อยากอ่านต่อจากหัวข้อที่สนใจ พร้อมระบุแหล่งที่มา และติดตั้งเครื่องมือจัดการอ้างอิง (Zotero หรือ Mendeley)','ส่งก่อนสัปดาห์ที่ 3'],
+ ['ฝึกเขียนสรุปบทความและอ้างอิง APA 7 รายงานสรุปบทความครั้งที่ 1','slides/com3907-w03.pdf','','ส่งรายงานสรุปบทความครั้งที่ 1 (ด้านความรู้) และอ่านบทความเรื่อง AI ตามที่ผู้สอนกำหนด','รายงานส่งสัปดาห์ที่ 3'],
+ ['อภิปรายบทความเรื่อง Generative AI ในกลุ่มย่อย แล้วสรุปประเด็นทั้งห้อง','slides/com3907-w04.pdf','','อ่านบทความของสัปดาห์ที่ 5 และเตรียมคำถามเชิงวิชาการ 2 ข้อ','ก่อนสัปดาห์ที่ 5'],
+ ['อภิปรายกรณีศึกษาการสอนวิทยาการคำนวณ','slides/com3907-w05.pdf','','อ่านบทความของสัปดาห์ที่ 6 และเตรียมคำถามเชิงวิชาการ 2 ข้อ','ก่อนสัปดาห์ที่ 6'],
+ ['อภิปรายเรื่อง LMS และ Learning Analytics','slides/com3907-w06.pdf','','ส่งรายงานสรุปบทความครั้งที่ 2 (ด้านความรู้) และเลือกบทความสำหรับนำเสนอกลางภาค','รายงานส่งสัปดาห์ที่ 6'],
+ ['Workshop ฝึกนำเสนอสั้น 5 นาที ฝึกนำอภิปราย และเลือกหัวข้อสัมมนากลุ่ม','slides/com3907-w07.pdf','','เตรียมนำเสนอและวิพากษ์บทความครั้งที่ 1 ตามเวลาที่กำหนด และสมาชิกกลุ่มสัมมนาประชุมเลือกหัวข้อ','ก่อนสัปดาห์ที่ 8'],
+ ['นำเสนอและวิพากษ์บทความครั้งที่ 1 ผู้ฟังตั้งคำถามอย่างน้อยคนละ 1 ข้อ ประเมินด้วย Rubric','','','อ่านบทความของสัปดาห์ที่ 9 และเตรียมคำถามเชิงวิชาการ 2 ข้อ','ก่อนสัปดาห์ที่ 9'],
+ ['อภิปรายเรื่อง AR/VR และการเรียนรู้ผ่านเกม','slides/com3907-w09.pdf','','','อ่านบทความของสัปดาห์ที่ 10 และเตรียมคำถามเชิงวิชาการ 2 ข้อ','ก่อนสัปดาห์ที่ 10'],
+ ['อภิปรายกรณีศึกษาจริยธรรมดิจิทัลและความเป็นส่วนตัว','slides/com3907-w10.pdf','','','ส่งรายงานสรุปบทความครั้งที่ 3 (ด้านความรู้) และเริ่มเตรียมสื่อสัมมนากลุ่ม','รายงานส่งสัปดาห์ที่ 10'],
+ ['อภิปรายเรื่อง IoT, Cloud และ Data เพื่อการศึกษา','slides/com3907-w11.pdf','','','เตรียมสื่อและร่างคำถามอภิปรายสำหรับสัมมนากลุ่ม ซ้อมนำเสนอภายในกลุ่ม','ก่อนสัปดาห์ที่ 12'],
+ ['นำเสนอและอภิปรายกลุ่ม 1-2 ผู้นำอภิปรายหมุนเวียน เพื่อนประเมินกลุ่มที่นำเสนอ','','','กลุ่มที่ยังไม่นำเสนอซ้อมนำเสนอ ทุกคนอ่านหัวข้อของกลุ่มถัดไปและเตรียมคำถาม','ก่อนสัปดาห์ที่ 13'],
+ ['นำเสนอและอภิปรายกลุ่ม 3-4','','','เตรียมคำถามสำหรับกลุ่มถัดไป และปรับสื่อของกลุ่มตนเองตามข้อมูลป้อนกลับ','ก่อนสัปดาห์ที่ 14'],
+ ['นำเสนอและอภิปรายกลุ่ม 5-6','','','เตรียมคำถามสำหรับกลุ่มถัดไป และเริ่มเขียนรายงานสัมมนาฉบับสมบูรณ์','ก่อนสัปดาห์ที่ 15'],
+ ['นำเสนอและอภิปรายกลุ่มที่เหลือ และร่วมสรุปข้อค้นพบของทั้งห้อง','','','ร่างรายงานสัมมนาฉบับสมบูรณ์ส่งให้ผู้สอนตรวจ','ก่อนสัปดาห์ที่ 16'],
+ ['ให้คำปรึกษารายกลุ่ม และปรับปรุงรายงานตามข้อมูลป้อนกลับ','slides/com3907-w16.pdf','','','ปรับรายงานสัมมนาฉบับสมบูรณ์ และเตรียมสรุปนำเสนอ','ส่งสัปดาห์ที่ 17'],
+ null
+];
+var GR=[['A','80-100'],['B+','75-79'],['B','70-74'],['C+','65-69'],['C','60-64'],['D+','55-59'],['D','50-54'],['F','0-49']];
+function $(i){return document.getElementById(i)}
+function chips(s){return s.split(' ').map(function(c){return '<span class="chip">'+c+'</span>'}).join('')}
+var cur=1;
+try{var s=parseInt(localStorage.getItem('sem3907-week'),10);if(s>=1&&s<=17)cur=s}catch(e){}
+
+function renderNow(){
+  var w=W[cur-1],opts='';
+  for(var i=1;i<=17;i++)opts+='<option value="'+i+'"'+(i===cur?' selected':'')+'>สัปดาห์ที่ '+i+'</option>';
+  $('now').innerHTML=
+   '<div class="now-top"><span class="now-label">สัปดาห์นี้ · '+cur+' / 17</span>'+
+   '<label for="week">ดูสัปดาห์อื่น <select id="week">'+opts+'</select></label></div>'+
+   '<h3>'+w[1]+'</h3>'+
+   '<div class="now-grid"><div><b>หัวข้อ</b><span>'+w[2]+'</span></div>'+
+   '<div><b>กิจกรรมในคาบ</b><span>'+w[3]+'</span></div>'+
+   '<div><b>ผลการเรียนรู้ที่เกี่ยวข้อง</b><span class="chips">'+chips(w[0])+'</span></div></div>';
+  $('week').addEventListener('change',function(e){
+    cur=parseInt(e.target.value,10);
+    try{localStorage.setItem('sem3907-week',String(cur))}catch(x){}
+    renderNow();renderWeeks();
+    $('week').focus();
+  });
+}
+function renderLinks(){
+  $('links').innerHTML=LINKS.map(function(l){
+    return l.u
+     ? '<a class="link" href="'+l.u+'" target="_blank" rel="noopener"><strong>'+l.t+'</strong><small>'+l.d+'</small></a>'
+     : '<div class="link off"><strong>'+l.t+'</strong><small>'+l.d+' · ลิงก์จะประกาศในชั้นเรียน</small></div>';
+  }).join('');
+}
+function renderClo(){
+  $('clo').innerHTML=CLOS.map(function(c){
+    return '<div class="clo-row"><span class="clo-code">'+c[0]+'</span><div><p>'+c[2]+'</p><span class="bloom">'+c[1]+'</span></div></div>';
+  }).join('');
+}
+function renderWeeks(){
+  $('weeks').innerHTML=W.map(function(w,i){
+    var n=i+1,cls='wcard',st='ถัดไป',d=D[i];
+    if(n<cur){cls+=' done';st='เรียนแล้ว'}
+    if(n===cur){cls+=' now-wk';st='สัปดาห์นี้'}
+    if(w[4])cls+=' exam';
+    var slots;
+    if(!d){
+      slots='<div class="slots"><div class="slot"><h4>สอบ</h4><p>'+w[3]+' ขอบเขต: '+w[2]+'</p></div></div>';
+    }else{
+      var sl=d[1]?'<a class="btn" href="'+d[1]+'" target="_blank" rel="noopener">เปิดสไลด์</a>':'<span class="btn off">สไลด์ยังไม่เผยแพร่</span>';
+      var ws=d[2]?'<a class="btn" href="'+d[2]+'" target="_blank" rel="noopener">เปิดใบงาน</a>':'';
+      slots='<div class="slots">'+
+       '<div class="slot"><h4>หัวข้อ · 1 ชม.</h4><p>'+w[2]+'</p><div class="btns">'+sl+'</div></div>'+
+       '<div class="slot act"><h4>กิจกรรมในคาบ</h4><p>'+d[0]+'</p><div class="btns">'+ws+'</div></div>'+
+       '<div class="slot hw"><h4>ระหว่างสัปดาห์ · ศึกษาเอง 3 ชม.</h4><p>'+d[3]+'</p><span class="due">'+d[4]+'</span></div></div>';
+    }
+    return '<article class="'+cls+'"><div class="wc-head"><div class="wc-n"><small>สัปดาห์ที่</small><b>'+n+'</b></div>'+
+      '<div class="wc-title"><h3>'+w[1]+'</h3><span class="chips">'+chips(w[0])+'</span></div><span class="st">'+st+'</span></div>'+slots+(d&&d[5]?'<details class="brief"><summary>คำชี้แจงงานระหว่างสัปดาห์ (กดเพื่ออ่านรายละเอียด)</summary><div class="brief-body">'+d[5]+'</div></details>':'')+'</article>';
+  }).join('');
+}
+function renderScore(){
+  $('score').innerHTML=SC.map(function(s){
+    return '<div class="sc"><span class="sc-name"><em>'+s[0]+'</em>'+s[1]+'</span><span class="sc-n">'+s[2]+'</span>'+
+      '<span class="bar" aria-hidden="true"><i class="'+(s[3]?'exam':'')+'" style="width:'+(s[2]/25*100)+'%"></i></span></div>';
+  }).join('')+'<div class="total"><span>รวม</span><span>100</span></div>';
+  $('grades').innerHTML=GR.map(function(g){return '<div class="gd"><b>'+g[0]+'</b><span>'+g[1]+'</span></div>'}).join('');
+}
+renderNow();renderLinks();renderClo();renderWeeks();renderScore();
+</script>
+<!-- v: slides w3-7, 9-11, 16 linked -->
+
+</body></html>

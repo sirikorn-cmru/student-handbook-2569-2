@@ -1,0 +1,378 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>คู่มือผู้เรียน HCI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; a navy "this week" card leads, then shortcuts, outcomes, weekly list, scoring. */
+:root{
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#14213D; --muted:#566074; --line:#DCE1E9;
+  --navy:#14213D; --on-navy:#EEF1F7; --on-navy-muted:#B5BFD3;
+  --orange:#E8833A; --orange-text:#A8480C; --teal:#0F766E; --teal-soft:#DDF1EE; --amber-soft:#FCE9D6;
+  --font:'Sarabun',Tahoma,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1526; --surface:#16213A; --ink:#EAEEF6; --muted:#A3AEC4; --line:#2A3858;
+  --navy:#1E2D52; --on-navy:#EEF1F7; --on-navy-muted:#B5BFD3;
+  --orange:#F0A15F; --orange-text:#F4B27A; --teal:#47BDB0; --teal-soft:#16393A; --amber-soft:#3A2A1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1526; --surface:#16213A; --ink:#EAEEF6; --muted:#A3AEC4; --line:#2A3858;
+  --navy:#1E2D52; --on-navy:#EEF1F7; --on-navy-muted:#B5BFD3;
+  --orange:#F0A15F; --orange-text:#F4B27A; --teal:#47BDB0; --teal-soft:#16393A; --amber-soft:#3A2A1A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;
+  padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+p{margin:0}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--orange-text);text-transform:uppercase}
+header{display:flex;flex-direction:column;gap:10px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:700}
+.sub{color:var(--muted);font-size:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin:12px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+.meta div{min-width:0}
+.meta dt{font-size:13px;color:var(--muted);font-weight:600}
+.meta dd{margin:0;font-size:16px}
+h2{font-size:22px;font-weight:700}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head span{font-size:14px;color:var(--muted)}
+.clo-fold>summary{cursor:pointer;list-style:none}
+.clo-fold>summary::-webkit-details-marker{display:none}
+.clo-fold .fold-hint{color:var(--teal);font-weight:600}
+.clo-fold .fold-hint::after{content:" ▾"}
+.clo-fold[open] .fold-hint{font-size:0}
+.clo-fold[open] .fold-hint::after{content:"ซ่อน ▴";font-size:14px}
+
+/* this week */
+.now{background:var(--navy);color:var(--on-navy);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.now-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.now-label{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--orange)}
+.now label{font-size:14px;color:var(--on-navy-muted);display:flex;gap:8px;align-items:center}
+.now select{font:inherit;font-size:15px;background:transparent;color:var(--on-navy);border:1px solid var(--on-navy-muted);border-radius:8px;padding:4px 8px}
+.now select option{color:#14213D}
+.now h3{font-size:22px;font-weight:700}
+.now-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 24px}
+.now-grid div{min-width:0}
+.now-grid b{display:block;font-size:13px;color:var(--on-navy-muted);font-weight:600}
+.now-grid span{font-size:16px}
+
+/* shortcuts */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.link{display:flex;flex-direction:column;gap:2px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);min-width:0}
+a.link:hover,a.link:focus-visible{border-color:var(--teal);outline:2px solid var(--teal);outline-offset:1px}
+.link strong{font-size:16px}
+.link small{font-size:14px;color:var(--muted)}
+.link.off{opacity:.65;border-style:dashed}
+.fest{display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--surface);border:1px solid var(--orange);border-radius:14px}
+.fest p,.fest li{font-size:16px;line-height:1.6}
+.fest-list{margin:0;padding-left:20px;display:grid;gap:6px}
+.fest-btn{align-self:flex-start;display:inline-block;padding:10px 18px;border-radius:999px;background:var(--orange);color:#14213D;font-weight:700;text-decoration:none}
+.fest-brief summary{cursor:pointer;font-weight:600;color:var(--teal)}
+.fest-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.fest-note{font-size:14px;color:var(--muted);margin:8px 0}
+.fest-ex{display:grid;gap:8px}
+.fest-ex div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.fest-ex b{font-size:15px;color:var(--teal)}
+.fest-ex span{font-size:15px;line-height:1.5}
+.fest-cols h4{font-size:15px;margin-bottom:4px}
+.fest-cols p{font-size:15px;color:var(--muted)}
+
+/* outcomes */
+.clo{display:grid;gap:10px}
+.clo-row{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.clo-code{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--teal)}
+.clo-row p{font-size:16px;min-width:0}
+.bloom{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--muted)}
+
+/* weekly list */
+.weeks{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.wk{display:grid;grid-template-columns:52px 1fr auto;gap:6px 14px;padding:14px 16px;border-top:1px solid var(--line);align-items:start}
+.wk:first-child{border-top:none}
+.wk-n{font-family:var(--mono);font-weight:600;font-size:18px;color:var(--muted)}
+.wk-main{min-width:0;display:flex;flex-direction:column;gap:4px}
+.wk-main h3{font-size:17px;font-weight:600}
+.wk-main p{font-size:15px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.wk.done .st{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+.wk.now-wk{background:var(--amber-soft)}
+.wk.now-wk .st{background:var(--orange);color:#14213D;border-color:transparent}
+.wk.now-wk .wk-n{color:var(--orange-text)}
+.wk.exam .wk-main h3{color:var(--orange-text)}
+@media (max-width:520px){.wk{grid-template-columns:40px 1fr}.wk .st{grid-column:2;justify-self:start}}
+
+/* week cards */
+.wcards{display:flex;flex-direction:column;gap:14px}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.wcard.now-wk{border-color:var(--orange);background:var(--amber-soft)}
+.wcard.exam .wc-title h3{color:var(--orange-text)}
+.wcard.done .st{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+.wcard.now-wk .st{background:var(--orange);color:#14213D;border-color:transparent}
+.wc-head{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:start}
+.wc-n{text-align:center;border:1px solid var(--line);border-radius:10px;padding:4px 0;background:var(--surface)}
+.wc-n small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.wc-n b{font-family:var(--mono);font-size:24px;line-height:1.2}
+.wc-title{min-width:0;display:flex;flex-direction:column;gap:4px}
+.wc-title h3{font-size:18px;font-weight:700}
+.wc-title p{font-size:15px;color:var(--muted)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.slot{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--bg);min-width:0}
+.slot h4{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.slot.act h4{color:var(--orange-text)}
+.slot.hw h4{color:var(--teal)}
+.slot p{font-size:15px}
+.slot .due{font-size:14px;font-weight:600;color:var(--teal)}
+.btn{display:inline-flex;align-self:flex-start;font-weight:600;font-size:14px;padding:6px 12px;border-radius:8px;background:var(--orange);color:#14213D;text-decoration:none}
+a.btn:hover,a.btn:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.btn.off{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.brief{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.brief summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--teal);display:block}
+.brief-body{display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:15px}
+.brief-body h5{margin:8px 0 0;font-size:14px;font-family:var(--mono);color:var(--orange-text)}
+.brief-body ol,.brief-body ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:2px}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;min-width:560px;width:100%;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--teal-soft);color:var(--teal)}
+@media (max-width:520px){.wc-head{grid-template-columns:52px 1fr}.wc-head .st{grid-column:2;justify-self:start}}
+
+/* scoring */
+.score{display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 12px;align-items:center}
+.sc-name{font-size:15px;min-width:0}
+.sc-name em{font-style:normal;font-family:var(--mono);font-weight:600;font-size:13px;color:var(--teal);margin-right:6px}
+.sc-n{font-family:var(--mono);font-weight:600;text-align:right}
+.bar{grid-column:1 / -1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar i.exam{background:var(--orange)}
+.total{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px;font-weight:700}
+.grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.gd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.gd b{display:block;font-size:20px}
+.gd span{font-family:var(--mono);font-size:13px;color:var(--muted)}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">คู่มือผู้เรียน · ภาคเรียนที่ 2/2569</span>
+    <h1>COM 3504 ปฏิสัมพันธ์ระหว่างมนุษย์กับคอมพิวเตอร์</h1>
+    <p class="sub">Human-Computer Interaction (HCI) · มหาวิทยาลัยราชภัฏเชียงใหม่</p>
+    <dl class="meta">
+      <div><dt>ผู้สอน</dt><dd>อาจารย์ศิริกรณ์ กันขัติ์</dd></div>
+      <div><dt>หน่วยกิต</dt><dd>3(3-0-6) · บรรยาย 3 ชม./สัปดาห์</dd></div>
+      <div><dt>หมู่ 51 และ 52 (เรียนรวม)</dt><dd>พฤหัสบดี 08:30-11:30 · SCI5-205</dd></div>
+      <div><dt>หมู่ 53 (เสรี)</dt><dd>ศุกร์ 13:30-16:30 · SCI5-204</dd></div>
+    </dl>
+  </header>
+
+
+  <section class="sec" aria-labelledby="h-links">
+    <div class="sec-head"><h2 id="h-links">ลิงก์ทางลัด</h2></div>
+    <div class="links" id="links"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-fest">
+    <details class="clo-fold">
+      <summary class="sec-head"><h2 id="h-fest">ชวนส่งผลงาน · UX/UI Festival 2026</h2><span>ส่งถึง 14 พ.ย. 2569 · <span class="fold-hint">ดูรายละเอียด</span></span></summary>
+      <div style="margin-top:14px">
+    <div class="fest">
+      <p class="fest-lead"><b>Design Better Everyday</b> จัดโดย Bangkok ACM SIGCHI Chapter ร่วมกับสำนักวิชาสารสนเทศศาสตร์ มหาวิทยาลัยวลัยลักษณ์ ชวนส่งไอเดีย UX/UI ที่ทำให้ประสบการณ์ในชีวิตประจำวันดีขึ้น นำเสนอแบบ Poster ที่ชวนผู้ชมมีส่วนร่วมในกิจกรรมของทีม</p>
+      <ul class="fest-list">
+        <li><b>คัดเลือก 15 ทีม</b> เข้าร่วม Online Workshop พัฒนาไอเดีย และ Showcase ผลงานในงาน UX/UI Festival 2026</li>
+        <li><b>กำหนดการ</b> ส่งข้อเสนอถึง 14 พ.ย. 2569 · ประกาศผล 16 พ.ย. 2569 · งาน UX/UI Festival 2026 วันที่ 2 ธ.ค. 2569 ณ มหาวิทยาลัยวลัยลักษณ์</li>
+        <li><b>ต่อยอดงานในวิชาได้</b> เช่น งานวิเคราะห์ผู้ใช้ ปัญหาการใช้งาน และแนวทางปรับปรุงหน้าจอ</li>
+      </ul>
+      <a class="btn fest-btn" href="https://forms.gle/6gzd9NV5rdvcWDiX8" target="_blank" rel="noopener">ส่งข้อเสนอแนวคิดและดูรายละเอียด</a>
+      <details class="fest-brief" open>
+        <summary>ข้อเสนอแนวคิดต้องมีอะไรบ้าง · ตัวอย่างสมมติ</summary>
+        <p class="fest-note">ส่งเป็นไฟล์ Word ขนาด A4 เขียนเป็นภาษาไทยหรืออังกฤษก็ได้ และแนบลิงก์ Prototype, Figma หรือ Portfolio เพิ่มเติมได้ (ถ้ามี) ตัวอย่างด้านล่างเป็นงานสมมติ เขียนขึ้นเพื่อให้เห็นรูปแบบ ไม่ใช่ผลงานจริงของทีมใด และไม่ใช่เกณฑ์ตัดสินของผู้จัด</p>
+        <div class="fest-ex">
+          <div><b>1 · ชื่อทีม สถาบัน สมาชิก</b><span>ทีม “คิวสบาย” · มหาวิทยาลัยราชภัฏเชียงใหม่ · สมาชิก 4 คน</span></div>
+          <div><b>2 · ชื่อผลงาน (ไทย-อังกฤษ)</b><span>คิวสบาย: ระบบบอกคิวสำหรับ รพ.สต. · Queue Ease: Queue Status for Community Clinics</span></div>
+          <div><b>3 · หมวดหมู่ UX/UI</b><span>ตัวอย่าง: ประสบการณ์ผู้ใช้ในบริการสาธารณะ (ตรวจชื่อหมวดจริงในแบบฟอร์ม)</span></div>
+          <div><b>4 · ที่มาและปัญหา</b><span>ผู้สูงอายุรอคิวที่ รพ.สต. 2-3 ชั่วโมง ไม่รู้ว่าคิวถึงเมื่อไร จึงไม่กล้าออกไปห้องน้ำหรือซื้อน้ำ เมื่อถาม “ทำไม” ซ้ำหลายชั้น พบว่าไม่มีป้ายหรือเสียงบอกลำดับคิวที่ผู้สูงอายุอ่านออก (ข้อมูลจากการสัมภาษณ์ผู้สูงอายุ 2 คนและอาสาสมัคร 1 คน)</span></div>
+          <div><b>5 · กลุ่มเป้าหมาย</b><span>ผู้สูงอายุอายุ 60 ปีขึ้นไปที่มาตรวจประจำ และอาสาสมัครที่ช่วยดูแลหน้าห้อง</span></div>
+          <div><b>6 · แนวทางแก้ไขและฟีเจอร์หลัก</b><span>จอแสดงคิวตัวใหญ่ + เสียงเรียกชื่อ, ปุ่ม “ฉันไปห้องน้ำ ขอข้ามคิวก่อน” ที่อาสาสมัครกดให้ได้, ข้อความ SMS เมื่อเหลืออีก 3 คิว</span></div>
+          <div><b>7 · ภาพร่างแนวคิดเบื้องต้น</b><span>ภาพ Sketch หรือ Wireframe 2-3 หน้าจอ แนบเป็นภาพในไฟล์ Word หรือลิงก์ Figma</span></div>
+        </div>
+      </details>
+      <details class="fest-brief">
+        <summary>แนวคิดช่วยเตรียมข้อเสนอ · จาก Design Workshop (RAISE-2)</summary>
+        <div class="fest-cols">
+          <div><h4>ปัญหาก่อนทางแก้</h4><p>อย่าเริ่มจาก “ทำแอปด้วย AI” ให้เริ่มจากปัญหาจริง เช่น ต่อคิวโรงอาหาร 25 นาที เหลือเวลากินจริงแค่ 15 นาที แล้วค่อยคิดทางแก้</p></div>
+          <div><h4>5 Whys</h4><p>ถาม “ทำไม” ต่อเนื่อง 5 ชั้น จนเจอสาเหตุที่แท้จริง แทนที่จะแก้แค่อาการที่เห็น</p></div>
+          <div><h4>เลือกปัญหาที่เจอบ่อย</h4><p>เจอทุกวันและหลายคนเจอเหมือนกัน ดีกว่าปัญหาที่เจอปีละครั้ง และเริ่มทำแคบ ๆ ก่อน</p></div>
+          <div><h4>Goals · Pains · Gains</h4><p>Goals คือสิ่งที่ผู้ใช้อยากทำให้สำเร็จ Pains คืออุปสรรคระหว่างทาง Gains คือผลลัพธ์ที่อยากได้เพิ่ม ใช้เขียน Persona และข้อเสนอ</p></div>
+        </div>
+      </details>
+    </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" aria-labelledby="h-clo">
+    <details class="clo-fold">
+      <summary class="sec-head"><h2 id="h-clo">ผลลัพธ์การเรียนรู้ (CLO)</h2><span>เมื่อจบวิชา ผู้เรียนต้องทำสิ่งเหล่านี้ได้ · <b class="fold-hint">กดเพื่อดู 6 ข้อ</b></span></summary>
+      <div class="clo" id="clo" style="margin-top:14px"></div>
+    </details>
+  </section>
+
+  <section class="sec" aria-labelledby="h-wk">
+    <div class="sec-head"><h2 id="h-wk">ตารางเรียนรายสัปดาห์</h2><span>17 สัปดาห์ · สอบกลางภาคสัปดาห์ที่ 8 · ปลายภาคสัปดาห์ที่ 17</span></div>
+    <div class="wcards" id="weeks"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-sc">
+    <div class="sec-head"><h2 id="h-sc">เกณฑ์คะแนน</h2><span>รวม 100 คะแนน</span></div>
+    <div class="score" id="score"></div>
+    <div class="grades" id="grades" aria-label="เกณฑ์การตัดเกรด"></div>
+  </section>
+
+  <footer>อัปเดตตามแผนบริหารการจัดการเรียนรู้ (OBE-3) ฉบับวันที่ 26 ตุลาคม 2569 · หัวข้อและกำหนดการอาจปรับตามความเหมาะสม อาจารย์จะแจ้งในชั้นเรียน</footer>
+</div>
+
+<script>
+/* ใส่ลิงก์จริงที่นี่ ช่องที่ว่างจะแสดงเป็นกรอบประ */
+var LINKS=[
+  {t:'แผนการสอน OBE-3',d:'วัตถุประสงค์ CLO แผนรายสัปดาห์ และ Rubric (ฉบับย่อ)',u:'com3504-obe3.html'},
+  {t:'OBE-3 ฉบับเต็ม',d:'ไฟล์เอกสารรายวิชาฉบับสมบูรณ์ (Google Drive)',u:'https://drive.google.com/file/d/103p2SaFw4yoL7SzaQ0YbXyvFovupWN0o/view?usp=drive_link'},
+  {t:'Google Classroom',d:'ประกาศ ส่งงาน และเอกสารประกอบ',u:'https://classroom.google.com/c/ODk2NDk2MDU4Mjk5?cjc=277lygdh'},
+  {t:'แบบทดสอบก่อนเรียน',d:'Pre-test สัปดาห์ที่ 1 (ไม่นับคะแนน)',u:'https://forms.gle/rmbb6K1j4CFnjrWW8'}];
+var CLOS=[
+ ['CLO1','Understand','อธิบายความหมาย ขอบเขต ความสำคัญ และองค์ประกอบพื้นฐานของ HCI ที่เกี่ยวข้องกับการออกแบบแอปพลิเคชัน'],
+ ['CLO2','Analyze','วิเคราะห์ปัจจัยมนุษย์ จิตวิทยาการรู้คิด ผู้ใช้ และบริบทการใช้งานที่มีผลต่อการออกแบบ'],
+ ['CLO3','Apply','ประยุกต์กระบวนการออกแบบที่ยึดผู้ใช้เป็นศูนย์กลาง วิเคราะห์ปัญหา กำหนดความต้องการ และเสนอแนวทางออกแบบ'],
+ ['CLO4','Create','ออกแบบส่วนต่อประสานและปฏิสัมพันธ์ โดยคำนึงถึง Usability, UX, Accessibility และ Inclusive Design'],
+ ['CLO5','Evaluate','ประเมินส่วนต่อประสานและประสบการณ์ผู้ใช้ด้วย Heuristic Evaluation, Usability Testing หรือเกณฑ์ Accessibility'],
+ ['CLO6','Analyze / Evaluate','วิเคราะห์และเสนอแนวทางใช้เทคโนโลยีดิจิทัลและ AI ในงาน HCI อย่างมีจริยธรรม ความเป็นส่วนตัว และความไว้วางใจ']
+];
+var W=[
+ ['CLO1','ความรู้เบื้องต้นเกี่ยวกับ HCI','ความสัมพันธ์มนุษย์-คอมพิวเตอร์ ความสำคัญ และองค์ประกอบของระบบปฏิสัมพันธ์','บรรยาย ถามตอบ วิเคราะห์ตัวอย่างระบบที่ใช้งานง่ายและยาก'],
+ ['CLO2','มนุษย์ในระบบปฏิสัมพันธ์','การรับรู้ ความจำ ความสนใจ Cognitive Load การคิดและการแก้ปัญหา','วิเคราะห์หน้าจอที่เพิ่มหรือลดภาระทางความคิด'],
+ ['CLO1 CLO2','คอมพิวเตอร์ อุปกรณ์โต้ตอบ และช่องทางเชื่อมต่อกับผู้ใช้','Input, Output, Display, Touch, Voice','สำรวจอุปกรณ์โต้ตอบและอภิปรายข้อจำกัด'],
+ ['CLO1 CLO6','กระบวนทัศน์ของการปฏิสัมพันธ์','CLI, GUI, WIMP, Web, Mobile, Touch, Conversational, Ubiquitous และ AI-Mediated Interaction','กรณีศึกษา Interface แต่ละยุค'],
+ ['CLO4','พื้นฐานการออกแบบปฏิสัมพันธ์','Affordance, Signifier, Mapping, Feedback, Visibility, Constraints, Consistency','ใบงานวิเคราะห์ Interaction Principles'],
+ ['CLO4','การออกแบบส่วนต่อประสานกับผู้ใช้','UI Components, Navigation, Menu, Form, Icon, Button, Screen Organization','ออกแบบโครงหน้าจอและอภิปราย'],
+ ['CLO4','การแสดงผลบนหน้าจอและข้อมูลภาพ','Visual Hierarchy, Typography, Spacing, Alignment, Grouping, Readability','วิเคราะห์หน้าจอแอปจริงและเสนอการปรับปรุง'],
+ ['CLO1 CLO2 CLO3 CLO4','สอบกลางภาค','ครอบคลุมพื้นฐาน HCI และการวิเคราะห์ปฏิสัมพันธ์เบื้องต้น','สอบตามปฏิทินมหาวิทยาลัย',1],
+ ['CLO4','สี ตัวอักษร และองค์ประกอบภาพ','Color Contrast, Meaning, Status, Warning, Accessibility','วิเคราะห์สีและ Contrast แล้ว Redesign'],
+ ['CLO3 CLO4','การออกแบบระบบปฏิสัมพันธ์สำหรับแอปพลิเคชัน','User Goal, Task Flow, User Journey, Wireframe, Prototype','งานกลุ่มออกแบบ User Flow และ Wireframe'],
+ ['CLO3 CLO4','ออกแบบสำหรับ Mobile, Web และฟอร์ม','Form-Based Interaction และการเลือกแนวทางให้เหมาะกับ Platform','วิพากษ์ Wireframe และรับ Feedback'],
+ ['CLO5','การประเมินระบบปฏิสัมพันธ์','Usability, UX, Heuristic Evaluation','ประเมินด้วย Checklist และจัดระดับปัญหา'],
+ ['CLO5','Usability Testing และ Accessibility','แผนทดสอบ Usability และ Accessibility Checklist เบื้องต้น','ออกแบบ Task Scenario และตัวชี้วัด'],
+ ['CLO6','AI-HCI และจริยธรรม','Chatbot, Recommender, Ethics, Privacy, Trust และผลกระทบต่อผู้ใช้','อภิปรายกรณีศึกษา Chatbot หรือ AI Interface'],
+ ['CLO3 CLO4 CLO5 CLO6','วิเคราะห์ ออกแบบ ปรับปรุงแอปด้วยหลัก HCI','บูรณาการความรู้ทั้งภาคเรียนกับแอปพลิเคชันที่เลือก','นำเสนอผลงานและวิพากษ์ร่วมกัน'],
+ ['CLO3 CLO4 CLO5 CLO6','นำเสนอแอปพลิเคชัน','นำเสนอผลงานออกแบบด้วยหลัก HCI','นำเสนอผลงานและวิพากษ์ร่วมกัน'],
+ ['CLO1 CLO2 CLO3 CLO4 CLO5 CLO6','สอบปลายภาค','ข้อสอบเชิงวิเคราะห์และประยุกต์ครอบคลุม CLO1-CLO6','สอบตามปฏิทินมหาวิทยาลัย',1]
+];
+var SC=[
+ ['CLO1','การมีส่วนร่วม แบบทดสอบ รายงานวิเคราะห์เบื้องต้น',10],
+ ['CLO2','งานวิเคราะห์การรับรู้ของมนุษย์ ผู้ใช้ และบริบท',10],
+ ['CLO3','งานวิเคราะห์ความต้องการและแนวทางออกแบบ UCD/HCD',10],
+ ['CLO4','งานออกแบบ User Flow, Wireframe, UI และ Color Scheme',10],
+ ['กลางภาค','สอบกลางภาค (CLO1-CLO4)',20,1],
+ ['CLO5','รายงาน Heuristic, Usability Testing Plan หรือ Accessibility Review',10],
+ ['CLO6','รายงานกรณีศึกษา AI-HCI และ Reflection',10],
+ ['ปลายภาค','สอบปลายภาค (CLO1-CLO6)',30,1]
+];
+/* รายละเอียดรายสัปดาห์: [กิจกรรมในคาบ, ลิงก์สไลด์, ลิงก์ใบงาน/แบบทดสอบ, งานระหว่างสัปดาห์, กำหนดส่ง] ใส่ลิงก์ได้ที่นี่ */
+var BRIEF1='<h5>วัตถุประสงค์</h5><p>ฝึกมองแอปที่ใช้อยู่ทุกวันจากมุมของผู้ออกแบบ และอธิบายปัญหาการใช้งานด้วยภาษาของตนเอง (CLO1)</p>'+
+ '<h5>สิ่งที่ต้องทำ</h5><ol><li>เลือกแอปหรือเว็บไซต์ที่ใช้ทุกวัน 1 อย่าง เช่น แอปธนาคาร LINE ระบบ LMS หรือแอปสั่งอาหาร</li><li>หาจุดที่เคยสับสน ใช้ผิด หรือใช้นานกว่าที่ควร 1 จุด แล้วจับภาพหน้าจอจุดนั้น</li><li>เขียนอธิบายตามหัวข้อด้านล่าง</li></ol>'+
+ '<h5>หัวข้อที่ต้องเขียน</h5><ul><li>ชื่อแอปและหน้าจอที่เลือก</li><li>เป้าหมายตอนใช้ ต้องการทำอะไรให้สำเร็จ</li><li>ปัญหาที่เจอ เกิดอะไรขึ้นและเสียเวลาไปเท่าไร</li><li>เหตุผลที่คิดว่าใช้ยาก เช่น ปุ่มไม่ชัด ข้อความไม่เข้าใจ ขั้นตอนมากเกินไป ไม่มีข้อความแจ้งผล</li><li>ถ้าเป็นคุณจะแก้อย่างไร 1 ข้อ</li></ul>'+
+ '<h5>รูปแบบการส่ง</h5><ul><li>ไฟล์เดียว (PDF, Word หรือภาพพร้อมข้อความ) ความยาว 1 หน้า ส่งผ่าน Google Classroom</li><li>ตั้งชื่อไฟล์: งานที่1_รหัสนักศึกษา_ชื่อ</li><li>ปิดทับข้อมูลส่วนตัวในภาพก่อนส่ง เช่น เลขบัญชี เบอร์โทร ชื่อผู้อื่น</li></ul>'+
+ '<h5>เกณฑ์คะแนน · 5 คะแนน (ส่วนหนึ่งของ CLO1 จาก 10)</h5><div class="tbl"><table><tr><th>เกณฑ์</th><th>2 คะแนน</th><th>1 คะแนน</th><th>0 คะแนน</th></tr>'+
+ '<tr><td>ภาพหน้าจอและการระบุปัญหา (2)</td><td>ภาพชัด ตรงจุด ระบุปัญหาเฉพาะเจาะจง</td><td>ภาพหรือปัญหาไม่ชัดบางส่วน</td><td>ไม่มีภาพ หรือไม่ตรงกับปัญหา</td></tr>'+
+ '<tr><td>การอธิบายเหตุผล (2)</td><td>อธิบายจากมุมผู้ใช้และเชื่อมกับหลักการ</td><td>อธิบายได้แต่เป็นความรู้สึกส่วนตัว</td><td>ไม่มีเหตุผล</td></tr>'+
+ '<tr><td>ข้อเสนอแก้ไขและการส่งงาน (1)</td><td>เสนอแนวทางสมเหตุสมผล และส่งตามรูปแบบ (1 คะแนน)</td><td>มีข้อเสนอแต่ไม่ชัด หรือรูปแบบไม่ครบ (0.5 คะแนน)</td><td>ไม่มีข้อเสนอ หรือส่งไม่ตรงรูปแบบ</td></tr></table></div>'+
+ '<h5>ส่งช้าและหมายเหตุ</h5><p>ส่งหลังกำหนดไม่เกิน 1 สัปดาห์ หักคะแนนครึ่งหนึ่ง หลังจากนั้นไม่รับงาน ไม่มีคำตอบถูกหรือผิด หากใช้ไม่ถูกเพราะแอปทำให้สับสน นั่นคือข้อมูลที่ดีที่สุดของงานนี้ สัปดาห์หน้าจะนำตัวอย่างบางงานมาวิเคราะห์ร่วมกันโดยไม่ระบุชื่อ</p>';
+var D=[
+ ['Pre-test ก่อนเรียน Think-Pair-Share และวิเคราะห์หน้าจอแอปธนาคารก่อนและหลังปรับปรุง','slides/com3504-w01.pdf','https://forms.gle/rmbb6K1j4CFnjrWW8','เลือกแอปที่ใช้ทุกวัน 1 แอป จับภาพหน้าจอที่ใช้ยาก 1 จุด และเขียนว่าทำไมจึงใช้ยาก (CLO1 · 5 คะแนน จาก 10)','ส่งใน Classroom ก่อนสัปดาห์ที่ 2',BRIEF1],
+ ['วิเคราะห์หน้าจอที่เพิ่มหรือลดภาระทางความคิด','slides/com3504-w02.pdf','','ใบงานวิเคราะห์การรับรู้: เลือกหน้าจอ 1 หน้า ระบุจุดที่เพิ่มและลด Cognitive Load (CLO2 · 10 คะแนน)','ส่งก่อนสัปดาห์ที่ 3'],
+ ['สำรวจอุปกรณ์โต้ตอบและอภิปรายข้อจำกัด','slides/com3504-w03.pdf','','ตารางเปรียบเทียบอุปกรณ์ Input และ Output 3 อุปกรณ์สำหรับแอปที่เลือก','ส่งก่อนสัปดาห์ที่ 4'],
+ ['กรณีศึกษา Interface แต่ละยุค','slides/com3504-w04.pdf','','สรุปเส้นเวลากระบวนทัศน์ 1 หน้า และเลือกแอปสำหรับโครงงานตลอดภาค','ส่งก่อนสัปดาห์ที่ 5'],
+ ['ใบงานวิเคราะห์ Interaction Principles','slides/com3504-w05.pdf','','ถ่ายภาพตัวอย่าง Affordance, Signifier และ Feedback จากชีวิตประจำวัน 5 ตัวอย่างพร้อมคำอธิบาย','ส่งก่อนสัปดาห์ที่ 6'],
+ ['ออกแบบโครงหน้าจอและอภิปราย','slides/com3504-w06.pdf','','ร่างโครงหน้าจอหลัก 3 หน้าของแอปที่เลือก ด้วยกระดาษหรือ Figma','ส่งก่อนสัปดาห์ที่ 7'],
+ ['วิเคราะห์หน้าจอแอปจริงและเสนอการปรับปรุง','slides/com3504-w07.pdf','','ออกแบบ 1 หน้าจอใหม่ให้ลำดับข้อมูลชัดขึ้น และทบทวนเนื้อหาก่อนสอบกลางภาค','ส่งก่อนสัปดาห์ที่ 9'],
+ null,
+ ['วิเคราะห์สีและ Contrast แล้ว Redesign','slides/com3504-w09.pdf','','ตรวจ Contrast ของหน้าจอ 3 หน้าตามเกณฑ์ WCAG 2.2 และเสนอสีที่ปรับแล้ว','ส่งก่อนสัปดาห์ที่ 10'],
+ ['งานกลุ่มออกแบบ User Flow และ Wireframe','slides/com3504-w10.pdf','','Persona 1 ชุดและ Task Flow ของแอปที่เลือก (CLO3 · 10 คะแนน)','ส่งก่อนสัปดาห์ที่ 11'],
+ ['วิพากษ์ Wireframe และรับ Feedback','slides/com3504-w11.pdf','','ปรับ Wireframe ตาม Feedback แล้วส่ง User Flow, Wireframe, UI และ Color Scheme (CLO4 · 10 คะแนน)','ส่งก่อนสัปดาห์ที่ 12'],
+ ['ประเมินด้วย Checklist และจัดระดับปัญหา','slides/com3504-w12.pdf','','ประเมินแอปที่เลือกด้วย Heuristic 10 ข้อ พร้อมภาพหลักฐานและระดับความรุนแรง','ส่งก่อนสัปดาห์ที่ 13'],
+ ['ออกแบบ Task Scenario และตัวชี้วัด','slides/com3504-w13.pdf','','Usability Testing Plan และ Accessibility Checklist (CLO5 · 10 คะแนน)','ส่งก่อนสัปดาห์ที่ 14'],
+ ['อภิปรายกรณีศึกษา Chatbot หรือ AI Interface','slides/com3504-w14.pdf','','ร่างกรณีศึกษา AI-HCI 1 เรื่อง ประเด็นจริยธรรม ความเป็นส่วนตัว และความไว้วางใจ','ส่งก่อนสัปดาห์ที่ 15'],
+ ['นำเสนอผลงานและวิพากษ์ร่วมกัน','slides/com3504-w15.pdf','','รายงานกรณีศึกษา AI-HCI และ Reflection เชิงจริยธรรม (CLO6 · 10 คะแนน)','ส่งสัปดาห์ที่ 16'],
+ ['นำเสนอแอปพลิเคชันและวิพากษ์ร่วมกัน','','','ทบทวนเนื้อหาทั้งภาคเรียนเพื่อสอบปลายภาค','เตรียมสอบสัปดาห์ที่ 17'],
+ null
+];
+var GR=[['A','80-100'],['B+','75-79'],['B','70-74'],['C+','65-69'],['C','60-64'],['D+','55-59'],['D','50-54'],['F','0-49']];
+function $(i){return document.getElementById(i)}
+function chips(s){return s.split(' ').map(function(c){return '<span class="chip">'+c+'</span>'}).join('')}
+var cur=1;
+try{var s=parseInt(localStorage.getItem('hci3504-week'),10);if(s>=1&&s<=17)cur=s}catch(e){}
+
+function renderNow(){
+  var w=W[cur-1],opts='';
+  for(var i=1;i<=17;i++)opts+='<option value="'+i+'"'+(i===cur?' selected':'')+'>สัปดาห์ที่ '+i+'</option>';
+  $('now').innerHTML=
+   '<div class="now-top"><span class="now-label">สัปดาห์นี้ · '+cur+' / 17</span>'+
+   '<label for="week">ดูสัปดาห์อื่น <select id="week">'+opts+'</select></label></div>'+
+   '<h3>'+w[1]+'</h3>'+
+   '<div class="now-grid"><div><b>หัวข้อ</b><span>'+w[2]+'</span></div>'+
+   '<div><b>กิจกรรมในชั้นเรียน</b><span>'+w[3]+'</span></div>'+
+   '<div><b>CLO ที่เกี่ยวข้อง</b><span class="chips">'+chips(w[0])+'</span></div></div>';
+  $('week').addEventListener('change',function(e){
+    cur=parseInt(e.target.value,10);
+    try{localStorage.setItem('hci3504-week',String(cur))}catch(x){}
+    renderNow();renderWeeks();
+    $('week').focus();
+  });
+}
+function renderLinks(){
+  $('links').innerHTML=LINKS.map(function(l){
+    return l.u
+     ? '<a class="link" href="'+l.u+'" target="_blank" rel="noopener"><strong>'+l.t+'</strong><small>'+l.d+'</small></a>'
+     : '<div class="link off"><strong>'+l.t+'</strong><small>'+l.d+' · ลิงก์จะประกาศในชั้นเรียน</small></div>';
+  }).join('');
+}
+function renderClo(){
+  $('clo').innerHTML=CLOS.map(function(c){
+    return '<div class="clo-row"><span class="clo-code">'+c[0]+'</span><div><p>'+c[2]+'</p><span class="bloom">ระดับ '+c[1]+'</span></div></div>';
+  }).join('');
+}
+function renderWeeks(){
+  $('weeks').innerHTML=W.map(function(w,i){
+    var n=i+1,cls='wcard',st='ถัดไป',d=D[i];
+    if(n<cur){cls+=' done';st='เรียนแล้ว'}
+    if(n===cur){cls+=' now-wk';st='สัปดาห์นี้'}
+    if(w[4])cls+=' exam';
+    var slots;
+    if(!d){
+      slots='<div class="slots"><div class="slot"><h4>สอบ</h4><p>'+w[3]+' ขอบเขต: '+w[2]+'</p></div></div>';
+    }else{
+      var sl=d[1]?'<a class="btn" href="'+d[1]+'" target="_blank" rel="noopener">เปิดสไลด์</a>':'<span class="btn off">สไลด์ยังไม่เผยแพร่</span>';
+      var ws=d[2]?'<a class="btn" href="'+d[2]+'" target="_blank" rel="noopener">เปิดแบบทดสอบ</a>':'';
+      slots='<div class="slots">'+
+       '<div class="slot"><h4>บรรยาย · 3 ชม.</h4><p>'+w[2]+'</p><div class="btns">'+sl+'</div></div>'+
+       '<div class="slot act"><h4>กิจกรรมในคาบ</h4><p>'+d[0]+'</p><div class="btns">'+ws+'</div></div>'+
+       '<div class="slot hw"><h4>ระหว่างสัปดาห์ · ศึกษาเอง</h4><p>'+d[3]+'</p><span class="due">'+d[4]+'</span></div></div>';
+    }
+    return '<article class="'+cls+'"><div class="wc-head"><div class="wc-n"><small>สัปดาห์ที่</small><b>'+n+'</b></div>'+
+      '<div class="wc-title"><h3>'+w[1]+'</h3><span class="chips">'+chips(w[0])+'</span></div><span class="st">'+st+'</span></div>'+slots+(d&&d[5]?'<details class="brief"><summary>คำชี้แจงงานระหว่างสัปดาห์ (กดเพื่ออ่านรายละเอียด)</summary><div class="brief-body">'+d[5]+'</div></details>':'')+'</article>';
+  }).join('');
+}
+function renderScore(){
+  $('score').innerHTML=SC.map(function(s){
+    return '<div class="sc"><span class="sc-name"><em>'+s[0]+'</em>'+s[1]+'</span><span class="sc-n">'+s[2]+'</span>'+
+      '<span class="bar" aria-hidden="true"><i class="'+(s[3]?'exam':'')+'" style="width:'+(s[2]/30*100)+'%"></i></span></div>';
+  }).join('')+'<div class="total"><span>รวม</span><span>100</span></div>';
+  $('grades').innerHTML=GR.map(function(g){return '<div class="gd"><b>'+g[0]+'</b><span>'+g[1]+'</span></div>'}).join('');
+}
+renderLinks();renderClo();renderWeeks();renderScore();
+</script>
+
+</body></html>
